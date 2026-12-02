@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: bbts-clause-demo
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: demo-web
+    dockerfilePath: ./demo/Dockerfile
+    healthCheckPath: /health/ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: bbts-clause-demo-db
+          property: host
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: bbts-clause-demo-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: bbts-clause-demo-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: bbts-clause-demo-db
+          property: password
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_DEMO_ENABLED
+        value: "true"
+      - key: AUTH_DEMO_SSO_SECRET
+        generateValue: true
+      - key: AUTH_DEMO_USERS
+        value: '{"demo-empregado":{"name":"Pessoa empregada","groups":["clause-empregados"]},"demo-gestor":{"name":"Pessoa gestora","groups":["clause-gestores"]}}'
+      - key: WORKER_POLL_SECONDS
+        value: "5"
+
+databases:
+  - name: bbts-clause-demo-db
+    plan: free
+    region: ohio
+    postgresMajorVersion: "17"
+    ipAllowList: []

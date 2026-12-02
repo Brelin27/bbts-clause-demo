@@ -73,9 +73,9 @@ function App() {
     finally { setBusy(false); }
   }
   return <main>
-    <p className="eyebrow">IPBOT · Ambiente de desenvolvimento</p>
-    <h1>Acervo e fontes verificáveis</h1>
-    <p>Base inicial para organizar documentos e preservar suas evidências.</p>
+    <p className="eyebrow">Hacka/TS · Equipe IPBOT</p>
+    <h1>BBTS Clause</h1>
+    <p>Consulte contratos, procedimentos e normas do acervo fictício de demonstração.</p>
     <section aria-labelledby="identity-title">
       <h2 id="identity-title">Identidade de demonstração</h2>
       {users.length > 0 && <p>SSO simulado com contas fictícias. Selecione uma conta para verificar o acesso.</p>}
